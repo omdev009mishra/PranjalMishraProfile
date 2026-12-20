@@ -2,10 +2,7 @@ import { useEffect, useRef, useState, useCallback } from 'react'
 import { createPortal } from 'react-dom'
 import './profile.css'
 import profileImg from './assets/IMG_20251012_000809_983.webp'
-import simpleNotesImg from './assets/simplenotes.png'
-import emailImg from './assets/email.jpg'
-import funkymanImg from './assets/funkyman.png'
-import dinoImg from './assets/dinogame.avif'
+import ProjectsSection from './components/ProjectsSection'
 
 // --- Game State Management ---
 const ACHIEVEMENTS = [
@@ -1061,57 +1058,7 @@ export default function Profile() {
 
       <section id="projects" className="container reveal" ref={addToRefs}>
         <SectionTitle title="04. PROJECTS" />
-        <div className="project-grid">
-          {[
-            {
-              title: "SimpleNotes",
-              desc: "This is my Simple Notes app built with Java.",
-              link: "https://github.com/omdev009mishra/SimpleNotes",
-              tech: "Java",
-              image: simpleNotesImg
-            },
-            {
-              title: "Dino Game",
-              desc: "A browser-based clone of the famous Chrome Dino game.",
-              link: "https://github.com/omdev009mishra/dino-game",
-              tech: "JavaScript",
-              image: dinoImg
-            },
-            {
-              title: "Email Management System",
-              desc: "First year college project for managing emails efficiently.",
-              link: "https://github.com/omdev009mishra/1styearProject_EmailManagementSystem",
-              tech: "Java",
-              image: emailImg
-            },
-            {
-              title: "Funkyman",
-              desc: "A creative project repository.",
-              link: "https://github.com/omdev009mishra/funkyman",
-              tech: "Public Repo",
-              image: funkymanImg
-            }
-          ].map((project, index) => (
-            <TiltCard key={index} className="project-card">
-              <div className="project-image" style={{
-                backgroundImage: project.image ? `url(${project.image})` : `linear-gradient(135deg, ${index % 2 === 0 ? '#1e293b, #0f172a' : '#2d1b4e, #1a103c'})`,
-                backgroundSize: 'cover',
-                backgroundPosition: 'center'
-              }}></div>
-              <div className="project-info">
-                <div style={{display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.5rem'}}>
-                  <h3 style={{margin: 0}}>{project.title}</h3>
-                  <span style={{fontSize: '0.7rem', background: 'var(--accent-color)', color: '#000', padding: '2px 6px', borderRadius: '4px', fontWeight: 'bold'}}>{project.tech}</span>
-                </div>
-                <p>{project.desc}</p>
-                <div className="project-links">
-                  <a href={project.link} className="btn" target="_blank" rel="noreferrer">View Project</a>
-                  <a href={project.link} className="btn-secondary" target="_blank" rel="noreferrer"><i className="fa-brands fa-github"></i> Code</a>
-                </div>
-              </div>
-            </TiltCard>
-          ))}
-        </div>
+        <ProjectsSection />
       </section>
 
       <section id="contact" className="container reveal" ref={addToRefs}>

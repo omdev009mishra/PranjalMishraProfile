@@ -1095,7 +1095,7 @@ Currently open to collaborations in game development, creative technology, AI, i
               role="3D Animator"
               company="cvnt"
               type="Internship"
-              date="Nov 2025 - Present"
+              date="Nov 2025 - Feb 2026"
               location="Greater Noida · Remote"
               description="Leading creative studio focused on next-generation visual experiences and 3D animation production."
               website="https://wearcvnt.com"

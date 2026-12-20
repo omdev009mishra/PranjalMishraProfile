@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Neural Wilderness pilot asset viewer</title>
+    <style>
+      :root { color-scheme: dark; font: 14px system-ui, sans-serif; }
+      body { margin: 0; overflow: hidden; background: #101713; }
+      #toolbar { position: fixed; z-index: 1; inset: 12px auto auto 12px; display: flex; gap: 8px; align-items: center; padding: 8px 10px; border: 1px solid #496052; border-radius: 8px; background: #18251d; }
+      select, button { color: inherit; background: #24352b; border: 1px solid #617968; border-radius: 4px; padding: 5px 8px; }
+      #status { position: fixed; inset: auto 12px 12px 12px; color: #cfe6d4; }
+    </style>
+  </head>
+  <body>
+    <div id="toolbar">
+      <label>Asset <select id="asset">
+        <option value="../../../models/plants/fern_02/fern_02_1k.gltf">Original Fern</option>
+        <option value="plants/fern_02/lod0.glb">Fern LOD0</option>
+        <option value="plants/fern_02/lod1.glb">Fern LOD1</option>
+        <option value="plants/fern_02/lod2.glb">Fern LOD2</option>
+        <option value="../../../models/rocks/boulder_01/boulder_01_1k.gltf">Original Boulder</option>
+        <option value="rocks/boulder_01/lod0.glb">Boulder LOD0</option>
+        <option value="rocks/boulder_01/lod1.glb">Boulder LOD1</option>
+        <option value="rocks/boulder_01/lod0-meshopt-webp.glb">Boulder Meshopt/WebP</option>
+        <option value="../../../models/trees/fir_tree_01/fir_tree_01_1k.gltf">Original Fir</option>
+        <option value="trees/fir_tree_01/lod0.glb">Fir LOD0</option>
+        <option value="trees/fir_tree_01/lod1.glb">Fir LOD1</option>
+        <option value="trees/fir_tree_01/lod2.glb">Fir LOD2</option>
+        <option value="../../../models/trees/pine_tree_01/pine_tree_01_1k.gltf">Original Pine</option>
+        <option value="trees/pine_tree_01/lod0.glb">Pine LOD0</option>
+        <option value="trees/pine_tree_01/lod1.glb">Pine LOD1</option>
+        <option value="trees/pine_tree_01/lod2.glb">Pine LOD2</option>
+      </select></label>
+      <button id="reload" type="button">Load</button>
+    </div>
+    <div id="status">Loading…</div>
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js"
+        }
+      }
+    </script>
+    <script type="module">
+      import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js';
+      import { OrbitControls } from 'https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/controls/OrbitControls.js';
+      import { GLTFLoader } from 'https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/loaders/GLTFLoader.js';
+      import { MeshoptDecoder } from 'https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/libs/meshopt_decoder.module.js';
+
+      const base = '/assets/neural-wilderness/optimized/generated/';
+      const scene = new THREE.Scene();
+      scene.background = new THREE.Color(0x101713);
+      const camera = new THREE.PerspectiveCamera(45, innerWidth / innerHeight, 0.01, 1000);
+      camera.position.set(3, 2, 5);
+      const renderer = new THREE.WebGLRenderer({ antialias: true });
+      renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+      renderer.setSize(innerWidth, innerHeight);
+      document.body.appendChild(renderer.domElement);
+      const controls = new OrbitControls(camera, renderer.domElement);
+      controls.enableDamping = true;
+      scene.add(new THREE.HemisphereLight(0xbad8ff, 0x243020, 2.5));
+      const key = new THREE.DirectionalLight(0xffe6c1, 3);
+      key.position.set(4, 8, 5);
+      scene.add(key);
+      const loader = new GLTFLoader();
+      loader.setMeshoptDecoder(MeshoptDecoder);
+      let current;
+      let requestId = 0;
+
+      async function loadAsset() {
+        const path = base + document.querySelector('#asset').value;
+        const request = ++requestId;
+        const status = document.querySelector('#status');
+        status.textContent = `Loading ${path}…`;
+        if (current) scene.remove(current);
+        try {
+          const result = await loader.loadAsync(path);
+          if (request !== requestId) return;
+          current = result.scene;
+          const box = new THREE.Box3().setFromObject(current);
+          const center = box.getCenter(new THREE.Vector3());
+          const size = box.getSize(new THREE.Vector3());
+          const extent = Math.max(size.x, size.y, size.z);
+          current.position.sub(center);
+          scene.add(current);
+          camera.near = Math.max(extent / 1000, 0.001);
+          camera.far = Math.max(extent * 20, 100);
+          camera.position.set(extent * 1.8, extent * 1.2, extent * 2.4);
+          camera.lookAt(0, 0, 0);
+          controls.target.set(0, 0, 0);
+          controls.update();
+          status.textContent = `${path} loaded; drag to orbit, wheel to zoom.`;
+        } catch (error) {
+          status.textContent = `Load failed: ${error.message}`;
+          console.error(error);
+        }
+      }
+
+      document.querySelector('#reload').addEventListener('click', loadAsset);
+      document.querySelector('#asset').addEventListener('change', loadAsset);
+      addEventListener('resize', () => {
+        camera.aspect = innerWidth / innerHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(innerWidth, innerHeight);
+      });
+      function frame() {
+        requestAnimationFrame(frame);
+        controls.update();
+        renderer.render(scene, camera);
+      }
+      loadAsset();
+      frame();
+    </script>
+  </body>
+</html>

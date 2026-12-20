@@ -1,0 +1,59 @@
+{
+  "phase": "2.1",
+  "generatedAt": "2026-11-15",
+  "toolchain": {
+    "node": "v26.13.1",
+    "npm": "11.20.0",
+    "gltfTransform": "4.5.1",
+    "blender": null
+  },
+  "compression": {
+    "geometry": "EXT_meshopt_compression",
+    "textures": "EXT_texture_webp",
+    "originalsPreserved": true
+  },
+  "assets": [
+    {
+      "name": "fern_02",
+      "category": "plants",
+      "original": "models/plants/fern_02/fern_02_1k.gltf",
+      "lods": [
+        { "level": 0, "path": "optimized/generated/plants/fern_02/lod0.glb", "triangles": 6232, "bytes": 1143468, "status": "validated_visual" },
+        { "level": 1, "path": "optimized/generated/plants/fern_02/lod1.glb", "triangles": 6174, "bytes": 1142036, "status": "validated_experimental" },
+        { "level": 2, "path": "optimized/generated/plants/fern_02/lod2.glb", "triangles": 2854, "bytes": 166552, "status": "validated_visual_recommended" }
+      ]
+    },
+    {
+      "name": "boulder_01",
+      "category": "rocks",
+      "original": "models/rocks/boulder_01/boulder_01_1k.gltf",
+      "lods": [
+        { "level": 0, "path": "optimized/generated/rocks/boulder_01/lod0.glb", "triangles": 66122, "bytes": 5770968, "status": "validated" },
+        { "level": 1, "path": "optimized/generated/rocks/boulder_01/lod1.glb", "triangles": 62254, "bytes": 5273524, "status": "validated_experimental" },
+        { "level": 0, "path": "optimized/generated/rocks/boulder_01/lod0-meshopt-webp.glb", "triangles": 66122, "bytes": 1344924, "status": "validated_visual_recommended" }
+      ]
+    },
+    {
+      "name": "fir_tree_01",
+      "category": "trees",
+      "original": "models/trees/fir_tree_01/fir_tree_01_1k.gltf",
+      "lods": [
+        { "level": 0, "path": "optimized/generated/trees/fir_tree_01/lod0.glb", "triangles": 6982937, "bytes": 111972600, "status": "validated_with_inherited_source_issue" },
+        { "level": 1, "path": "optimized/generated/trees/fir_tree_01/lod1.glb", "triangles": 5392439, "bytes": 99794028, "status": "experimental_not_target" },
+        { "level": 2, "path": "optimized/generated/trees/fir_tree_01/lod2.glb", "triangles": 5389695, "bytes": 99773732, "status": "experimental_not_target" }
+      ]
+    },
+    {
+      "name": "pine_tree_01",
+      "category": "trees",
+      "original": "models/trees/pine_tree_01/pine_tree_01_1k.gltf",
+      "lods": [
+        { "level": 0, "path": "optimized/generated/trees/pine_tree_01/lod0.glb", "triangles": 17182252, "bytes": 167094452, "status": "validated_visual_dark_foliage" },
+        { "level": 1, "path": "optimized/generated/trees/pine_tree_01/lod1.glb", "triangles": 12358054, "bytes": 139919928, "status": "experimental_not_target" },
+        { "level": 2, "path": "optimized/generated/trees/pine_tree_01/lod2.glb", "triangles": 12357414, "bytes": 139914116, "status": "experimental_not_target" }
+      ]
+    }
+  ],
+  "viewer": "optimized/generated/reports/pilot-viewer.html",
+  "report": "documentation/OPTIMIZATION_REPORT_PHASE_2_1.md"
+}

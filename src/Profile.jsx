@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom'
 import './profile.css'
 import profileImg from './assets/IMG_20251012_000809_983.webp'
 import ProjectsSection from './components/ProjectsSection'
+import AchievementsSection from './components/AchievementsSection'
 
 // --- Game State Management ---
 const ACHIEVEMENTS = [
@@ -345,41 +346,55 @@ function PixelParticles() {
 // --- Interactive Text Component ---
 function InteractiveText({ content }) {
   const keywords = [
-    "Computer Science", "B.Tech", "Galgotias University", "C", "C++", "Java", "Python", 
-    "Unreal Engine 5", "Blender", "DaVinci Resolve", "Game Development", "Video Editing",
-    "Procedural Generation", "AI Implementation", "Physics Simulations", "Color Grading",
-    "Motion Graphics", "Sound Design"
+    "B.Tech", "Galgotias University", "React", "Python", "C++", "Java",
+    "Unreal Engine 5", "Blender", "DaVinci Resolve", "3D Animator",
+    "iOS Development Program", "Apple", "Infosys", "Swift", "iOS development",
+    "game development", "procedural generation", "full-stack development",
+    "computer vision", "voice interfaces", "creative technology"
   ]
 
   // Helper to escape regex special characters
   const escapeRegExp = (string) => string.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
-  
-  // Create a regex pattern that matches any of the keywords (case insensitive)
-  const pattern = new RegExp(`(${keywords.map(escapeRegExp).join('|')})`, 'gi')
-  
-  const parts = content.split(pattern)
+
+  // Sort longest first so multi-word phrases match before shorter substrings
+  const sortedKeywords = [...keywords].sort((a, b) => b.length - a.length)
+  const pattern = new RegExp(`(?<![A-Za-z])(${sortedKeywords.map(escapeRegExp).join('|')})(?![A-Za-z])`, 'gi')
+
+  const paragraphs = content.split(/\n+/).filter(Boolean)
 
   return (
-    <p>
-      {parts.map((part, index) => {
-        // Check if this part matches a keyword (case insensitive check)
-        const isKeyword = keywords.some(k => k.toLowerCase() === part.toLowerCase())
-        
-        if (isKeyword) {
-          return (
-            <span key={index} className="highlight-word" data-text={part}>
-              {part}
-            </span>
-          )
-        }
-        return part
+    <>
+      {paragraphs.map((paragraph, pIndex) => {
+        const parts = paragraph.split(pattern)
+        return (
+          <p
+            key={pIndex}
+            style={{
+              marginBottom: pIndex < paragraphs.length - 1 ? '0.95rem' : 0,
+              textAlign: 'left',
+            }}
+          >
+            {parts.map((part, index) => {
+              const isKeyword = keywords.some(k => k.toLowerCase() === part.toLowerCase())
+
+              if (isKeyword) {
+                return (
+                  <span key={index} className="highlight-word" data-text={part}>
+                    {part}
+                  </span>
+                )
+              }
+              return part
+            })}
+          </p>
+        )
       })}
-    </p>
+    </>
   )
 }
 
 // --- Expandable Experience Card Component (Modal Version) ---
-function ExperienceCard({ role, company, type, date, location, description, skills, website, industry, companySize }) {
+function ExperienceCard({ role, company, type, date, location, description, highlights, skills, website, industry, companySize }) {
   const [showModal, setShowModal] = useState(false)
 
   return (
@@ -399,9 +414,9 @@ function ExperienceCard({ role, company, type, date, location, description, skil
 
       {/* Modal Popup - Rendered via Portal to escape parent transforms */}
       {showModal && createPortal(
-        <div className="modal-overlay" onClick={() => setShowModal(false)}>
-          <div className="modal-content" onClick={(e) => e.stopPropagation()}>
-            <button className="modal-close" onClick={() => setShowModal(false)}>
+        <div className="modal-overlay" style={{ cursor: 'auto', padding: '1rem' }} onClick={() => setShowModal(false)}>
+          <div className="modal-content" style={{ maxHeight: '90vh', overflowY: 'auto', textAlign: 'left' }} onClick={(e) => e.stopPropagation()}>
+            <button className="modal-close" style={{ cursor: 'pointer' }} onClick={() => setShowModal(false)}>
               <i className="fa-solid fa-xmark"></i>
             </button>
             
@@ -413,6 +428,14 @@ function ExperienceCard({ role, company, type, date, location, description, skil
             
             <div className="modal-body">
               <p>{description}</p>
+
+              {highlights?.length > 0 && (
+                <ul className="experience-highlights">
+                  {highlights.map((point, index) => (
+                    <li key={index}>{point}</li>
+                  ))}
+                </ul>
+              )}
 
               {/* Company Overview Section */}
               {(website || industry || companySize) && (
@@ -972,6 +995,9 @@ export default function Profile() {
           <div className="glitch-wrapper">
             <h1 className="name glitch" data-text="Pranjal Mishra" onClick={handleTitleClick} style={{ cursor: 'pointer' }}>Pranjal Mishra</h1>
           </div>
+          <p className="hero-headline">
+            Creative Technologist | Blender · React · Swift · Python · C++ | Building Immersive Worlds, Web Experiences &amp; iOS Apps | 1× Hackathon Winner at Microsoft | SIH Finalist
+          </p>
           <p className="tagline" ref={taglineRef}>Crafting worlds, one pixel at a time.</p>
         </div>
       </header>
@@ -989,7 +1015,13 @@ export default function Profile() {
             <PixelParticles />
           </TiltCard>
           <div className="about-text">
-            <InteractiveText content="I'm a lifelong learner with a passion for Computer Science, and I am currently pursuing my B.Tech at Galgotias University. My journey began at David Model Senior Secondary School, and I'm now expanding my skills in C, C++, Java, and Python. Beyond academics, I'm captivated by Game Development in Unreal Engine 5 and Blender, and Video Editing with DaVinci Resolve. I believe in continuous improvement and am always seeking new opportunities to learn and contribute to the ever-evolving world of technology. I'm particularly interested in the intersection of software development and creative applications, which is why I'm drawn to Game Development and Video Editing. These fields allow me to combine my technical skills with my artistic vision, resulting in unique and engaging experiences. I'm always looking for new challenges and opportunities to expand my knowledge and expertise in these areas. Specifically, within Game Development, I'm exploring advanced techniques in Procedural Generation, AI Implementation, and Physics Simulations, aiming to create immersive and dynamic virtual worlds. In Video Editing, I'm delving into Color Grading, Motion Graphics, and Sound Design, striving to produce compelling visual narratives. I'm eager to collaborate with fellow enthusiasts and professionals to push the boundaries of what's possible in these exciting fields." />
+            <InteractiveText content={`I'm a developer and creative technologist currently pursuing B.Tech at Galgotias University, with a passion for building things at the intersection of code and art.
+On the technical side, I work with React, Python, C++, and Java. On the creative side, I build in Unreal Engine 5, sculpt and animate in Blender, and edit in DaVinci Resolve — skills I've also applied professionally as a 3D Animator.
+I'm currently part of an iOS Development Program powered by Apple and Infosys, where I'm deepening my skills in Swift and iOS development and learning to build applications for the Apple ecosystem.
+I'm especially drawn to game development — from procedural generation to physics and AI systems — but my interests go beyond games. I enjoy experimenting with AI, full-stack development, computer vision, voice interfaces, and building software around real-world problems.
+A lot of what I build starts as a rough idea. I like taking that idea, figuring out how it could actually work, and then getting my hands dirty with the code. Some projects work, some break spectacularly, and some send me back to the documentation at 2 AM — but that's honestly one of my favourite parts of learning.
+I've been working on projects ranging from immersive game experiences and web applications to AI-driven and healthcare-focused systems. I'm particularly interested in exploring how technology can make digital experiences more interactive, useful, and human.
+Currently open to collaborations in game development, creative technology, AI, iOS development, and web projects.`} />
           </div>
         </div>
       </section>
@@ -1036,6 +1068,28 @@ export default function Profile() {
         <SectionTitle title="03. EXPERIENCE" />
         <div className="experience-timeline">
           <div className="experience-item">
+            <div className="experience-date">May 2026 - Aug 2026</div>
+            <ExperienceCard
+              role="Technical Associate Intern"
+              company="P&V Healing Pathways"
+              type="Internship"
+              date="May 2026 - Aug 2026"
+              location="Greater Noida, India"
+              description="Built and maintained core product features and data flows for a full-stack wellness platform."
+              highlights={[
+                "Built and maintained features for a full-stack wellness platform using React and Firebase.",
+                "Structured data models and application data flows using Cloud Firestore.",
+                "Implemented authentication flows, resolved bugs, and improved application stability.",
+                "Refactored modules for cleaner organization, better performance, and release readiness."
+              ]}
+              skills={[
+                "React.js", "Firebase", "Cloud Firestore", "Authentication",
+                "Full-Stack Development", "Git"
+              ]}
+            />
+          </div>
+
+          <div className="experience-item">
             <div className="experience-date">Nov 2025 - Present</div>
             <ExperienceCard 
               role="3D Animator"
@@ -1054,6 +1108,8 @@ export default function Profile() {
             />
           </div>
         </div>
+
+        <AchievementsSection />
       </section>
 
       <section id="projects" className="container reveal" ref={addToRefs}>

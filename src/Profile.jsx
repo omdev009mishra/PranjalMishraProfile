@@ -1090,7 +1090,7 @@ Currently open to collaborations in game development, creative technology, AI, i
           </div>
 
           <div className="experience-item">
-            <div className="experience-date">Nov 2025 - Present</div>
+            <div className="experience-date">Nov 2025 - Feb 2026</div>
             <ExperienceCard 
               role="3D Animator"
               company="cvnt"
@@ -1098,7 +1098,7 @@ Currently open to collaborations in game development, creative technology, AI, i
               date="Nov 2025 - Feb 2026"
               location="Greater Noida · Remote"
               description="Leading creative studio focused on next-generation visual experiences and 3D animation production."
-              website="https://wearcvnt.com"
+              website="https://cvnt.in"
               industry="Retail Apparel and Fashion"
               companySize="2-10 employees"
               skills={[

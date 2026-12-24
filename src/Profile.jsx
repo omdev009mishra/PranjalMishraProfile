@@ -1030,35 +1030,101 @@ Currently open to collaborations in game development, creative technology, AI, i
         <SectionTitle title="02. SKILLS" />
         <p className="game-hint">💡 Double-click skills to level them up!</p>
         
-        <h3 className="skill-category-title">Programming & Web</h3>
+        <h3 className="skill-category-title">Programming &amp; Web</h3>
         <div className="skills-grid">
-          {['Java', 'C / C++', 'HTML5', 'CSS3', 'JavaScript'].map((skill, i) => (
-            <TiltCard key={skill} className="skill-card" onDoubleClick={() => handleSkillDoubleClick(skill)}>
-              <i className={['fa-brands fa-java', 'fa-solid fa-code', 'fa-brands fa-html5', 'fa-brands fa-css3-alt', 'fa-brands fa-js'][i]}></i>
-              <span>{skill}</span>
-              {skillLevels[skill] > 1 && <span className="skill-level">Lv. {skillLevels[skill]}</span>}
+          {[
+            { name: 'Java', icon: 'fa-brands fa-java' },
+            { name: 'C / C++', icon: 'fa-solid fa-code' },
+            { name: 'Python', icon: 'fa-brands fa-python' },
+            { name: 'Swift', icon: 'fa-brands fa-swift' },
+            { name: 'JavaScript', icon: 'fa-brands fa-js' },
+            { name: 'SQL', icon: 'fa-solid fa-database' },
+            { name: 'HTML5', icon: 'fa-brands fa-html5' },
+            { name: 'CSS3', icon: 'fa-brands fa-css3-alt' },
+            { name: 'React.js', icon: 'fa-brands fa-react' },
+            { name: 'Node.js', icon: 'fa-brands fa-node-js' },
+            { name: 'FastAPI', icon: 'fa-solid fa-bolt' },
+          ].map(({ name, icon }) => (
+            <TiltCard key={name} className="skill-card" onDoubleClick={() => handleSkillDoubleClick(name)}>
+              <i className={icon}></i>
+              <span>{name}</span>
+              {skillLevels[name] > 1 && <span className="skill-level">Lv. {skillLevels[name]}</span>}
             </TiltCard>
           ))}
         </div>
 
-        <h3 className="skill-category-title">Game Dev & Creative</h3>
+        <h3 className="skill-category-title">Apple &amp; Document Tech</h3>
         <div className="skills-grid">
-          {['Unreal Engine 5', 'Blender', 'After Effects', 'DaVinci Resolve'].map((skill, i) => (
-            <TiltCard key={skill} className="skill-card" onDoubleClick={() => handleSkillDoubleClick(skill)}>
-              <i className={['fa-brands fa-unreal', 'fa-solid fa-cube', 'fa-solid fa-wand-magic-sparkles', 'fa-solid fa-film'][i]}></i>
-              <span>{skill}</span>
-              {skillLevels[skill] > 1 && <span className="skill-level">Lv. {skillLevels[skill]}</span>}
+          {[
+            { name: 'SwiftUI', icon: 'fa-brands fa-apple' },
+            { name: 'UIKit', icon: 'fa-solid fa-mobile-screen-button' },
+            { name: 'AppKit', icon: 'fa-solid fa-laptop-code' },
+            { name: 'Native iOS / macOS', icon: 'fa-brands fa-app-store-ios' },
+            { name: 'PDFKit', icon: 'fa-solid fa-file-pdf' },
+            { name: 'Quick Look', icon: 'fa-solid fa-eye' },
+            { name: 'PDF Rendering', icon: 'fa-solid fa-file-lines' },
+            { name: 'Image Processing', icon: 'fa-solid fa-image' },
+            { name: 'Document Previewing & Editing', icon: 'fa-solid fa-file-pen' },
+          ].map(({ name, icon }) => (
+            <TiltCard key={name} className="skill-card" onDoubleClick={() => handleSkillDoubleClick(name)}>
+              <i className={icon}></i>
+              <span>{name}</span>
+              {skillLevels[name] > 1 && <span className="skill-level">Lv. {skillLevels[name]}</span>}
             </TiltCard>
           ))}
         </div>
 
-        <h3 className="skill-category-title">Tools & Databases</h3>
+        <h3 className="skill-category-title">Core CS &amp; AI</h3>
         <div className="skills-grid">
-          {['Git', 'GitHub', 'MongoDB', 'MySQL'].map((skill, i) => (
-            <TiltCard key={skill} className="skill-card" onDoubleClick={() => handleSkillDoubleClick(skill)}>
-              <i className={['fa-brands fa-git-alt', 'fa-brands fa-github', 'fa-solid fa-database', 'fa-solid fa-server'][i]}></i>
-              <span>{skill}</span>
-              {skillLevels[skill] > 1 && <span className="skill-level">Lv. {skillLevels[skill]}</span>}
+          {[
+            { name: 'Data Structures & Algorithms', icon: 'fa-solid fa-diagram-project' },
+            { name: 'Object-Oriented Programming', icon: 'fa-solid fa-cubes' },
+            { name: 'DBMS', icon: 'fa-solid fa-table' },
+            { name: 'AI-assisted Development', icon: 'fa-solid fa-robot' },
+            { name: 'Ollama', icon: 'fa-solid fa-microchip' },
+            { name: 'Faster-Whisper', icon: 'fa-solid fa-microphone' },
+            { name: 'PaddleOCR', icon: 'fa-solid fa-magnifying-glass' },
+          ].map(({ name, icon }) => (
+            <TiltCard key={name} className="skill-card" onDoubleClick={() => handleSkillDoubleClick(name)}>
+              <i className={icon}></i>
+              <span>{name}</span>
+              {skillLevels[name] > 1 && <span className="skill-level">Lv. {skillLevels[name]}</span>}
+            </TiltCard>
+          ))}
+        </div>
+
+        <h3 className="skill-category-title">Game Dev &amp; Creative</h3>
+        <div className="skills-grid">
+          {[
+            { name: 'Unreal Engine 5', icon: 'fa-brands fa-unreal' },
+            { name: 'Blender', icon: 'fa-solid fa-cube' },
+            { name: 'After Effects', icon: 'fa-solid fa-wand-magic-sparkles' },
+            { name: 'DaVinci Resolve', icon: 'fa-solid fa-film' },
+          ].map(({ name, icon }) => (
+            <TiltCard key={name} className="skill-card" onDoubleClick={() => handleSkillDoubleClick(name)}>
+              <i className={icon}></i>
+              <span>{name}</span>
+              {skillLevels[name] > 1 && <span className="skill-level">Lv. {skillLevels[name]}</span>}
+            </TiltCard>
+          ))}
+        </div>
+
+        <h3 className="skill-category-title">Tools &amp; Databases</h3>
+        <div className="skills-grid">
+          {[
+            { name: 'Git', icon: 'fa-brands fa-git-alt' },
+            { name: 'GitHub', icon: 'fa-brands fa-github' },
+            { name: 'Docker', icon: 'fa-brands fa-docker' },
+            { name: 'PostgreSQL', icon: 'fa-solid fa-database' },
+            { name: 'MongoDB', icon: 'fa-solid fa-database' },
+            { name: 'MySQL', icon: 'fa-solid fa-server' },
+            { name: 'Firebase', icon: 'fa-solid fa-fire' },
+            { name: 'Cloud Firestore', icon: 'fa-solid fa-cloud' },
+          ].map(({ name, icon }) => (
+            <TiltCard key={name} className="skill-card" onDoubleClick={() => handleSkillDoubleClick(name)}>
+              <i className={icon}></i>
+              <span>{name}</span>
+              {skillLevels[name] > 1 && <span className="skill-level">Lv. {skillLevels[name]}</span>}
             </TiltCard>
           ))}
         </div>
